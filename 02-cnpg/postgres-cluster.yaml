@@ -1,0 +1,14 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: iot-postgres
+  namespace: iot-data
+spec:
+  instances: 1
+  storage:
+    size: 5Gi
+    # Utilise local-path par défaut de K3s ; plus tard tu pourras passer à longhorn
+  bootstrap:
+    initdb:
+      database: iot
+      owner: iot_admin
