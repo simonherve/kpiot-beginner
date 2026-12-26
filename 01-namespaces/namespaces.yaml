@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iot-data
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iot-control
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iot-monitoring
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iot-sensors
