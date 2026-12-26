@@ -1,0 +1,26 @@
+postgresql:
+  enabled: false
+
+windmill:
+  databaseUrlSecretName: "windmill-db-secret"
+  databaseUrlSecretKey: "database-url"
+  baseDomain: "windmill.local"
+  appReplicas: 1
+  workers:
+    default:
+      replicas: 1
+    native:
+      replicas: 0
+  lsp:
+    enabled: false
+  multiplayer:
+    enabled: false
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: windmill.local
+      paths:
+        - path: /
+          pathType: Prefix
