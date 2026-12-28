@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sensors-config
+  namespace: iot-sensors
+data:
+  MQTT_BROKER: "emqx-service.iot-data.svc.cluster.local"
+  MQTT_PORT: "1883"
+  INTERVAL_SECONDS: "5"

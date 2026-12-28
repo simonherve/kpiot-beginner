@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: capteur-simule
+  namespace: iot-sensors
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: capteur-simule
+  template:
+    metadata:
+      labels:
+        app: capteur-simule
+    spec:
+      containers:
+        - name: publisher
+          image: eclipse-mosquitto:2
+          envFrom:
+            - configMapRef:
+                name: sensors-config
+          env:
+            - name: MACHINE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          command:
+            - sh
+            - -c
+            - |
+              while true; do
+                TEMP=$((20 + RANDOM % 65))
+                HUM=$((30 + RANDOM % 30))
+                PAYLOAD="{\"machine_id\":\"${MACHINE_ID}\",\"temperature_celsius\":${TEMP},\"humidite_pourcent\":${HUM},\"statut\":\"OK\"}"
+                mosquitto_pub -h "${MQTT_BROKER}" -p "${MQTT_PORT}" -i "${MACHINE_ID}" -t "usine/${MACHINE_ID}/capteurs" -m "${PAYLOAD}"
+                echo "Publié sur usine/${MACHINE_ID}/capteurs : ${PAYLOAD}"
+                sleep "${INTERVAL_SECONDS}"
+              done
+          resources:
+            requests:
+              memory: "16Mi"
+              cpu: "10m"
+            limits:
+              memory: "64Mi"
+              cpu: "50m"
